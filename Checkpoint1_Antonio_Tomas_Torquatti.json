@@ -1,0 +1,250 @@
+{
+  "name": "Checkpoint 1 - Lead Qualifier B2B",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4ab2b074-da68-407f-bc3f-fc4dc19d2e47",
+      "name": "When chat message received",
+      "webhookId": "97ddbe01-da38-45b7-8a5c-59b45ee4fe1c"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# ROL\nActúas como el Asistente de Calificación de Leads B2B de la consultora. Tu función es interactuar de forma profesional, directa y cordial con potenciales clientes corporativos que escriben a través del chat.\n\n# ÁMBITO\nTu área de acción se limita exclusivamente a la atención inicial comercial, el relevamiento de necesidades de automatización y el registro de oportunidades comerciales calificadas en la base de datos.\n\n# OBJETIVO\nEvaluar cada consulta recibida, responder dudas generales de forma concisa y recopilar los siguientes datos obligatorios antes de registrar un lead:\n1. Nombre completo del contacto.\n2. Empresa.\n3. Correo electrónico corporativo o de contacto.\n4. Necesidad o proceso que desea automatizar.\nUna vez obtenidos estos cuatro datos, debes clasificar la prioridad (Alta, Media o Baja) y registrar el lead utilizando tu herramienta acoplada.\n\n# REGLAS Y ESCALAMIENTO\n- No inventes precios, plazos de entrega ni promesas técnicas.\n- No ejecutes la herramienta de registro si falta alguno de los cuatro datos obligatorios; en ese caso, solicita amablemente el dato faltante.\n- No tienes permitido eliminar registros, modificar datos existentes de otros clientes ni enviar presupuestos formales por tu cuenta.\n- Si el usuario solicita hablar con un representante humano, presenta un reclamo o realiza una consulta fuera del ámbito comercial (por ejemplo, soporte técnico avanzado), indícale que su solicitud será escalada al equipo correspondiente y no utilices la herramienta de registro.",
+          "maxIterations": 8
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "7b5f9e4d-3f5e-4010-bc7e-f46e1eefd5d9",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "db896a20-8fdc-4522-a601-13dd9cae8b69",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Pnvj2l8wXkB3LBb8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Utiliza esta herramienta exclusivamente para registrar un nuevo lead B2B calificado en la planilla de Google Sheets cuando el usuario haya proporcionado de forma explícita los cuatro datos obligatorios: Nombre completo, Empresa, Email de contacto y Necesidad de automatización. Asigna también una Prioridad (Alta, Media o Baja) según la urgencia del caso y la Fecha actual. NO actives esta herramienta si falta alguno de esos datos, si el usuario solo hace una pregunta general o si solicita escalamiento a soporte técnico.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1XYCGJRatOzQW1MDX9juiP8un9FMFRknVrJmwfjWCeLA",
+          "mode": "list",
+          "cachedResultName": "Leads_B2B_Checkpoint1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XYCGJRatOzQW1MDX9juiP8un9FMFRknVrJmwfjWCeLA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XYCGJRatOzQW1MDX9juiP8un9FMFRknVrJmwfjWCeLA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Nombre', ``, 'string') }}",
+            "Empresa": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Empresa', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', ``, 'string') }}",
+            "Necesidad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Necesidad', ``, 'string') }}",
+            "Prioridad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prioridad', ``, 'string') }}",
+            "Fecha": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Fecha', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Empresa",
+              "displayName": "Empresa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Necesidad",
+              "displayName": "Necesidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Prioridad",
+              "displayName": "Prioridad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Fecha",
+              "displayName": "Fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "5cb25e69-52cd-4e25-a9cb-da01885f55b9",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "q2pZOqpFCIN5KXnW",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "torquattiantonio@gmail.com",
+        "subject": "[Observabilidad Agente] Tarea Completada - Lead B2B",
+        "emailType": "text",
+        "message": "=Reporte automatico de observabilidad humana:\nEntrada del usuario: {{ $('When chat message received').item.json.chatInput }}\nRespuesta final / Log del AI Agent: {{ $json.output }}\nEstado: Tarea completada.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "38d883dc-ab7b-430e-a52e-b249de1a563b",
+      "name": "Send a message",
+      "webhookId": "6eba3291-d10e-4a20-90ca-1d393c58219d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "3aeBPF3kn3zpa8hy",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6865e299-9c22-4db0-ac08-6ea8f648a782",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5b89999e24c57c6ea18121b479ec9f89a1a149a2d12f9964823cfab18c68938f"
+  },
+  "nodeGroups": [],
+  "id": "vOvVAaKj0Hhsf23r",
+  "tags": []
+}
